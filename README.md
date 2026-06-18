@@ -1,16 +1,47 @@
-# React + Vite
+# Projeto Login com React + Vite e Express
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Este projeto demonstra um fluxo simples de autenticação utilizando **React (frontend)** e **Express + JWT (backend)**.
 
-Currently, two official plugins are available:
+##  Funcionalidades já implementadas
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Login**: formulário em React que envia email e senha para o servidor.
+- **Buscar usuário**: rota protegida `/perfil` que retorna informações do usuário autenticado.
+- **Token JWT**: ao fazer login, o servidor gera um token que é armazenado no `localStorage`.  
+  Isso evita a necessidade de refazer login a cada requisição, enquanto o token estiver válido.
 
-## React Compiler
+##  Fluxo de autenticação
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. O usuário informa email e senha no frontend.
+2. O backend valida as credenciais e gera um **JWT** com tempo de expiração configurado.
+3. O token é salvo no `localStorage` do navegador.
+4. Requisições subsequentes enviam o token no header `Authorization: Bearer <token>`.
+5. O backend valida o token e retorna os dados do usuário.
 
-## Expanding the ESLint configuration
+##  O que falta implementar
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Sign Up (Cadastro)**: atualmente só existe login com credenciais fixas (`admin@email.com` / `123`).  
+  Seria necessário criar uma rota de cadastro para novos usuários e salvar em um banco de dados.
+
+##  Como usar este repositório
+
+Para rodar o projeto, é importante separar o **frontend** e o **backend**:
+
+- O **frontend (React + Vite)** deve permanecer neste repositório.
+- O **backend (Express + JWT)** deve ser colocado em outro projeto/pasta, rodando separadamente.  
+  Assim, quem quiser usar este repo precisa:
+  1. Clonar este repositório para o frontend.
+  2. Criar um servidor Node/Express separado com as rotas de login e perfil.
+  3. Configurar o `SECRET` do JWT no backend.
+  4. Ajustar a URL do `axios.post` no frontend para apontar para o servidor backend.
+
+## 🛠️ Tecnologias utilizadas
+
+- [React](https://react.dev/)
+- [Vite](https://vitejs.dev/)
+- [Express](https://expressjs.com/)
+- [jsonwebtoken](https://github.com/auth0/node-jsonwebtoken)
+- [axios](https://axios-http.com/)
+
+---
+
+© feito por [srjuninn](https://github.com/srjuninn)
