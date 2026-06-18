@@ -1,0 +1,94 @@
+body {
+  background-color: #121212;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #f5f5f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  padding: 51px 51px;
+}
+
+form {
+  background-color: #1e1e1e;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 1rem;
+  color: #00bcd4;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+legend {
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+}
+
+input {
+  padding: 0.8rem;
+  border: none;
+  border-radius: 8px;
+  background-color: #2a2a2a;
+  color: #f5f5f5;
+  outline: none;
+  transition: background-color 0.3s ease;
+}
+
+input:focus {
+  background-color: #333;
+}
+
+button {
+  padding: 0.8rem;
+  border: none;
+  border-radius: 8px;
+  background-color: #00bcd4;
+  color: #121212;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #0097a7;
+}
+
+#buscar {
+  background-color: transparent;
+  color: #fcfcfc;
+  border: 1px solid #00bcd4;
+}
+
+#buscar:hover {
+  background-color: rgba(0, 151, 167, 1);
+}
+
+#logout {
+  background-color: #fc3737;
+}
+
+#logout:hover {
+  background-color: rgba(252, 55, 55, 0.8);
+}
+
+h3{
+  margin-top: 30px;
+  text-align: center;
+  a:hover{
+    text-decoration: underline;
+  }
+}
